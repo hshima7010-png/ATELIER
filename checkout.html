@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checkout at ATELIER">
+    <meta property="og:title" content="Checkout — ATELIER">
+    <meta property="og:description" content="Checkout at ATELIER">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%97%86%3C/text%3E%3C/svg%3E">
+    <title>Checkout — ATELIER</title>
+    <link rel="stylesheet" href="css/common.css"/>
+    <link rel="stylesheet" href="css/checkout.css"/>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'/>
+</head>
+<body>
+    <header>
+        <nav class="nav">
+            <a href="index.html" class="logo">ATELIER</a>
+            <div class="navbar">
+                <a href="nova.html" class="nav-link">NOVA</a>
+                <a href="obsidian.html" class="nav-link">OBSIDIAN</a>
+                <a href="verdant.html" class="nav-link">VERDANT</a>
+            </div>
+            <div class="icons">
+                <a href="likes.html" id="like-icon-link" aria-label="お気に入り一覧を見る">
+                    <i class='bx bx-heart' id="like-icon" data-quantity="0"></i>
+                </a>
+                <a href="cart.html" id="cart-icon-link" aria-label="カートを見る">
+                    <i class='bx bx-shopping-bag' id="cart-icon" data-quantity="0"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="title">
+        <h1>Checkout</h1>
+    </div>
+
+    <main class="container">
+        <div id="checkoutItems" class="checkout-items"></div>
+        <div id="checkoutTotal" class="checkout-total"></div>
+
+        <!-- STEP 1: 請求先・発送先情報 -->
+        <div id="step1">
+            <form>
+                <fieldset>
+                    <legend>01 / Shipping Information</legend>
+                    <label for="lastName">姓
+                        <input type="text" id="lastName" required>
+                    </label>
+                    <label for="firstName">名
+                        <input type="text" id="firstName" required>
+                    </label>
+
+                    <label for="lastNameKana">セイ(フリガナ)
+                        <input type="text" id="lastNameKana" required>
+                    </label>
+                    <label for="firstNameKana">メイ(フリガナ)
+                        <input type="text" id="firstNameKana" required>
+                    </label>
+
+                    <label for="postalCode">郵便番号(7桁)
+                        <input type="text" id="postalCode" required pattern="[0-9]{7}">
+                    </label>
+                    <label for="prefecture">都道府県
+                        <select id="prefecture" required>
+                            <option value="北海道">北海道</option>
+                            <option value="青森県">青森県</option><option value="岩手県">岩手県</option>
+                            <option value="宮城県">宮城県</option><option value="秋田県">秋田県</option>
+                            <option value="山形県">山形県</option><option value="福島県">福島県</option>
+                            <option value="茨城県">茨城県</option><option value="栃木県">栃木県</option>
+                            <option value="群馬県">群馬県</option><option value="埼玉県">埼玉県</option>
+                            <option value="千葉県">千葉県</option><option value="東京都">東京都</option>
+                            <option value="神奈川県">神奈川県</option><option value="新潟県">新潟県</option>
+                            <option value="富山県">富山県</option><option value="石川県">石川県</option>
+                            <option value="福井県">福井県</option><option value="山梨県">山梨県</option>
+                            <option value="長野県">長野県</option><option value="岐阜県">岐阜県</option>
+                            <option value="静岡県">静岡県</option><option value="愛知県">愛知県</option>
+                            <option value="三重県">三重県</option><option value="滋賀県">滋賀県</option>
+                            <option value="京都府">京都府</option><option value="大阪府">大阪府</option>
+                            <option value="兵庫県">兵庫県</option><option value="奈良県">奈良県</option>
+                            <option value="和歌山県">和歌山県</option><option value="鳥取県">鳥取県</option>
+                            <option value="島根県">島根県</option><option value="岡山県">岡山県</option>
+                            <option value="広島県">広島県</option><option value="山口県">山口県</option>
+                            <option value="徳島県">徳島県</option><option value="香川県">香川県</option>
+                            <option value="愛媛県">愛媛県</option><option value="高知県">高知県</option>
+                            <option value="福岡県">福岡県</option><option value="佐賀県">佐賀県</option>
+                            <option value="長崎県">長崎県</option><option value="熊本県">熊本県</option>
+                            <option value="大分県">大分県</option><option value="宮崎県">宮崎県</option>
+                            <option value="鹿児島県">鹿児島県</option><option value="沖縄県">沖縄県</option>
+                        </select>
+                    </label>
+
+                    <label for="city">市区町村
+                        <input type="text" id="city" required>
+                    </label>
+                    <label for="address">番地・建物名
+                        <input type="text" id="address" required>
+                    </label>
+
+                    <label for="phoneNumber">電話番号(10〜11桁)
+                        <input type="tel" id="phoneNumber" required pattern="[0-9]{10,11}">
+                    </label>
+                    <label for="email">メールアドレス
+                        <input type="email" id="email" required>
+                    </label>
+                    <label for="confirmEmail">メールアドレス(確認)
+                        <input type="email" id="confirmEmail" required>
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>02 / Shipping Method</legend>
+                    <label for="deliveryMethod">配送方法
+                        <select id="deliveryMethod">
+                            <option value="sagawa">佐川急便</option>
+                        </select>
+                    </label>
+                    <p>送料一律 1,100円 — 離島(沖縄県)2,200円</p>
+                </fieldset>
+
+                <p>ご注文完了後の商品のサイズ変更・キャンセルはお受けできません。カート内の商品にお間違いのないようご確認の上ご注文ください。</p>
+                <button type="button" onclick="proceedToStep2()">Continue to Payment</button>
+            </form>
+        </div>
+
+        <!-- STEP 2: お支払い方法 -->
+        <div class="oshiharai" id="step2" style="display: none;">
+            <form>
+                <fieldset>
+                    <legend>03 / Payment</legend>
+                    <label for="paymentMethod">お支払い方法
+                        <select id="paymentMethod">
+                            <option value="creditCard">代引き</option>
+                        </select>
+                    </label>
+                </fieldset>
+                <button type="button" onclick="proceedToStep3()">Continue to Review</button>
+            </form>
+        </div>
+
+        <!-- STEP 3: 注文の確認 -->
+        <div class="step3">
+            <div id="step3" style="display: none;">
+                <div id="orderConfirmation" class="order-confirmation"></div>
+                <div class="step3button">
+                    <button id="confirmOrderButton" onclick="placeOrder()">Place Order</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/products.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

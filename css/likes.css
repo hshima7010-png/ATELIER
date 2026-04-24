@@ -1,0 +1,138 @@
+/* ============================================================
+   likes.css - Liked Products page
+   ============================================================ */
+
+.liked-products {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+    padding-block: calc(var(--header-height) + var(--space-6)) var(--space-6);
+}
+
+.liked-products .heading {
+    font-family: var(--font-display);
+    font-size: var(--fs-2xl);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-align: left;
+    margin: 0 0 var(--space-5);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.liked-products .heading::after {
+    content: "LIKES / 01";
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+}
+
+.liked-products .product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-5) var(--space-3);
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    justify-content: flex-start;
+}
+
+.liked-products .product {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    cursor: pointer;
+    max-width: none;
+    border: none;
+    padding: 0;
+    text-align: left;
+}
+
+/* JSが動いた場合のみ非表示にしてフェードイン(プログレッシブエンハンスメント) */
+.js-reveal-ready .liked-products .product {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity var(--dur-slow) var(--ease-out),
+                transform var(--dur-slow) var(--ease-out);
+}
+
+.liked-products .product.fade-in,
+.liked-products .product.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.liked-products .product img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background: var(--bg-elevated);
+    width: 100%;
+    height: auto;
+    transition: transform var(--dur-slow) var(--ease-out);
+    max-width: none;
+}
+
+.liked-products .product:hover img {
+    transform: scale(1.04);
+}
+
+.liked-products .product-info {
+    margin-top: var(--space-1);
+    padding-top: var(--space-1);
+}
+
+.liked-products .product-info h2 {
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.liked-products .product-info p {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* ---------- Empty state ---------- */
+.liked-empty {
+    padding-block: var(--space-7);
+    text-align: center;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: var(--fs-sm);
+}
+
+.liked-empty::before {
+    content: "◆";
+    display: block;
+    font-size: var(--fs-xl);
+    margin-bottom: var(--space-2);
+    color: var(--accent-color);
+}
+
+/* ---------- Fade animations ---------- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.fade-out {
+    animation: fadeOut 400ms var(--ease-out) forwards;
+}

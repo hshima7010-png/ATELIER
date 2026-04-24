@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NOVA, OBSIDIAN, VERDANT の3ブランドを扱うキュレーションセレクトショップ">
+    <meta property="og:title" content="ATELIER — Curated Fashion Store">
+    <meta property="og:description" content="NOVA, OBSIDIAN, VERDANT の3ブランドを扱うキュレーションセレクトショップ">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>ATELIER — Curated Fashion Store</title>
+    <link rel="stylesheet" href="css/common.css"/>
+    <link rel="stylesheet" href="css/style.css"/>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'/>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <!-- Header -->
+    <header>
+        <nav class="nav">
+            <a href="index.html" class="logo">ATELIER</a>
+            <div class="navbar">
+                <a href="nova.html" class="nav-link">NOVA</a>
+                <a href="obsidian.html" class="nav-link">OBSIDIAN</a>
+                <a href="verdant.html" class="nav-link">VERDANT</a>
+            </div>
+            <div class="icons">
+                <a href="likes.html" id="like-icon-link" aria-label="お気に入り一覧を見る">
+                    <i class='bx bx-heart' id="like-icon" data-quantity="0"></i>
+                </a>
+                <a href="cart.html" id="cart-icon-link" aria-label="カートを見る">
+                    <i class='bx bx-shopping-bag' id="cart-icon" data-quantity="0"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="main" class="hero">
+        <p class="hero__eyebrow reveal">Curated Since 2024</p>
+        <h1 class="hero__title reveal">Atelier</h1>
+        <p class="hero__tagline reveal">
+            Three brands. Three worlds.<br>
+            A single curation.
+        </p>
+        <div class="hero__scroll">Scroll</div>
+    </section>
+
+    <!-- Brand Showcase -->
+    <section class="brands">
+        <p class="brands__title reveal">— Three Distinct Worlds —</p>
+        <div class="brand-cards">
+            <a href="nova.html" class="brand-card brand-card--nova reveal">
+                <div class="brand-card__number">01 / Brand</div>
+                <h2 class="brand-card__name">Nova</h2>
+                <p class="brand-card__concept">
+                    Destruction and rebirth. A brutalist take on future streetwear, rooted in monochrome and light.
+                </p>
+                <span class="brand-card__cta">Explore</span>
+            </a>
+
+            <a href="obsidian.html" class="brand-card brand-card--obsidian reveal">
+                <div class="brand-card__number">02 / Brand</div>
+                <h2 class="brand-card__name">Obsidian</h2>
+                <p class="brand-card__concept">
+                    The aesthetics of black. Gallery-quiet avant-garde garments that exist between art and apparel.
+                </p>
+                <span class="brand-card__cta">Explore</span>
+            </a>
+
+            <a href="verdant.html" class="brand-card brand-card--verdant reveal">
+                <div class="brand-card__number">03 / Brand</div>
+                <h2 class="brand-card__name">Verdant</h2>
+                <p class="brand-card__concept">
+                    Psychedelic retrospection. 70's optimism reinterpreted through eccentric silhouettes and worn-in color.
+                </p>
+                <span class="brand-card__cta">Explore</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Marquee decorative -->
+    <div class="marquee reveal">
+        <div class="marquee__track">
+            <span class="marquee__item">Nova</span>
+            <span class="marquee__separator">◆</span>
+            <span class="marquee__item">Obsidian</span>
+            <span class="marquee__separator">◆</span>
+            <span class="marquee__item">Verdant</span>
+            <span class="marquee__separator">◆</span>
+            <span class="marquee__item">Atelier</span>
+            <span class="marquee__separator">◆</span>
+            <span class="marquee__item">Nova</span>
+            <span class="marquee__separator">◆</span>
+            <span class="marquee__item">Obsidian</span>
+            <span class="marquee__separator">◆</span>
+            <span class="marquee__item">Verdant</span>
+            <span class="marquee__separator">◆</span>
+            <span class="marquee__item">Atelier</span>
+            <span class="marquee__separator">◆</span>
+        </div>
+    </div>
+
+    <!-- Featured Products -->
+    <section class="featured">
+        <header class="featured__header">
+            <span class="featured__number">04 / Selected</span>
+            <h2 class="featured__title">Current Picks</h2>
+            <span class="featured__meta">FW / 2024</span>
+        </header>
+        <div class="product-container" id="productlist"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">Atelier</div>
+            <div class="site-footer__meta">
+                © 2024 Atelier — Portfolio Demo<br>
+                All imagery via Picsum Photos
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/reveal.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+/* ============================================================
+   obsidian.css - OBSIDIAN brand page
+   Aesthetic: Art Gallery / Avant-garde / Serif elegance
+   ============================================================ */
+
+:root {
+    --main-color: #1a1a1a;
+    --text-color: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --text-subtle: #9a9a9a;
+    --bg-color: #f5f2ed;       /* Cream/off-white like gallery wall */
+    --bg-elevated: #ffffff;
+    --border-color: rgba(26, 26, 26, 0.12);
+    --border-color-strong: rgba(26, 26, 26, 0.4);
+    --accent-color: #8b0000;   /* Deep burgundy */
+    --star-color: #1a1a1a;
+    --star-glow: rgba(26, 26, 26, 0.15);
+}
+
+/* ---------- Header ---------- */
+header {
+    background: rgba(245, 242, 237, 0.9); /* fallback */
+    background: color-mix(in srgb, var(--bg-color) 90%, transparent);
+    border-bottom-color: transparent;
+}
+
+/* ---------- Typography overrides ---------- */
+body {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.nav-link {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    font-size: var(--fs-xs);
+}
+
+/* ---------- Hero ---------- */
+.brand-hero {
+    padding-block: calc(var(--header-height) + var(--space-6));
+}
+
+.brand-hero__inner {
+    max-width: 50rem;
+}
+
+.brand-hero__eyebrow {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    color: var(--accent-color);
+}
+
+.brand-hero__title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 0.9;
+    font-size: var(--fs-hero);
+}
+
+.brand-hero__tagline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--fs-lg);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 36rem;
+}
+
+/* Artistic divider line */
+.brand-hero__inner::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: var(--space-5);
+    background: var(--text-color);
+    margin: var(--space-5) auto 0;
+}
+
+/* ---------- Section dividers (museum wall label style) ---------- */
+.section-divider {
+    border-top: none;
+    border-bottom: 1px solid var(--border-color);
+    padding-block: var(--space-5) var(--space-3);
+    margin-bottom: var(--space-6);
+}
+
+.section-divider__number {
+    font-family: var(--font-sans);
+    color: var(--text-muted);
+}
+
+.section-divider__title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: var(--fs-xl);
+    text-transform: none;
+    letter-spacing: 0.01em;
+}
+
+.section-divider__meta {
+    font-family: var(--font-sans);
+    color: var(--text-muted);
+}
+
+/* ---------- Product cards (gallery specimen) ---------- */
+.product-container {
+    /* More generous spacing like gallery layout */
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-7) var(--space-5);
+}
+
+.products > a:first-child {
+    aspect-ratio: 3 / 4;
+    background: var(--bg-elevated);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+    transition: box-shadow var(--dur-slow) var(--ease-out);
+}
+
+.products:hover > a:first-child {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+.product-img {
+    transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.products:hover .product-img {
+    transform: scale(1.03);
+}
+
+/* Gallery-style caption */
+.product-info {
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border-color);
+    margin-top: var(--space-2);
+}
+
+.product-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: var(--fs-md);
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+}
+
+.product-price {
+    font-family: var(--font-sans);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
+
+/* ---------- Heading ---------- */
+.heading {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    font-size: var(--fs-2xl);
+}

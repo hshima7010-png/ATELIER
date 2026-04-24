@@ -1,0 +1,460 @@
+/* ============================================================
+   common.css - 全ページ共通のデザインシステム基盤
+   ============================================================
+   Phase 3: ミニマル・モダンデザインへのリファクタリング
+   - 8pxベースのスペーシングシステム
+   - タイポグラフィスケール(1.25:modulor)
+   - CSS変数によるテーマ切替
+   - ブラウザリセット + アクセシビリティ
+============================================================ */
+
+/* ---------- Fonts ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Big+Shoulders+Display:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* ---------- Design Tokens (Defaults, overridable per-brand) ---------- */
+:root {
+    /* Colors - default = ATELIER (monotone minimal) */
+    --main-color: #0a0a0a;
+    --text-color: #0a0a0a;
+    --text-muted: #6b6b6b;
+    --text-subtle: #a0a0a0;
+    --bg-color: #fafafa;
+    --bg-elevated: #ffffff;
+    --border-color: rgba(10, 10, 10, 0.08);
+    --border-color-strong: rgba(10, 10, 10, 0.2);
+    --accent-color: #d02020;
+    --star-color: #0a0a0a;
+    --star-glow: rgba(10, 10, 10, 0.15);
+
+    /* Typography */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'Big Shoulders Display', 'Inter', sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-mono: 'JetBrains Mono', 'Menlo', monospace;
+    --font-bodoni: 'Bodoni Moda', Georgia, serif;
+
+    /* Type Scale (1.25 ratio) */
+    --fs-xs: 0.75rem;       /* 12px */
+    --fs-sm: 0.875rem;      /* 14px */
+    --fs-base: 1rem;        /* 16px */
+    --fs-md: 1.125rem;      /* 18px */
+    --fs-lg: 1.5rem;        /* 24px */
+    --fs-xl: 2rem;          /* 32px */
+    --fs-2xl: 3rem;         /* 48px */
+    --fs-3xl: 4.5rem;       /* 72px */
+    --fs-4xl: 7rem;         /* 112px */
+    --fs-hero: clamp(4rem, 14vw, 12rem);
+
+    /* Spacing (8px base grid) */
+    --space-1: 0.5rem;      /* 8px */
+    --space-2: 1rem;        /* 16px */
+    --space-3: 1.5rem;      /* 24px */
+    --space-4: 2rem;        /* 32px */
+    --space-5: 3rem;        /* 48px */
+    --space-6: 4rem;        /* 64px */
+    --space-7: 6rem;        /* 96px */
+    --space-8: 8rem;        /* 128px */
+    --section-gap: clamp(4rem, 10vw, 8rem);
+
+    /* Layout */
+    --container-max: 1440px;
+    --container-padding: clamp(1.5rem, 4vw, 3rem);
+    --header-height: 72px;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-fast: 200ms;
+    --dur-base: 400ms;
+    --dur-slow: 700ms;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    line-height: 1.5;
+    color: var(--text-color);
+    background: var(--bg-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+input, select, textarea {
+    font: inherit;
+    color: inherit;
+}
+
+/* ---------- Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: var(--space-2);
+    z-index: 1000;
+    padding: var(--space-1) var(--space-2);
+    background: var(--text-color);
+    color: var(--bg-color);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: top var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+    top: var(--space-2);
+}
+
+/* Visually hidden, but available to screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- Layout utilities ---------- */
+.container {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+    width: 100%;
+}
+
+section {
+    padding-block: var(--section-gap);
+}
+
+/* ---------- Header / Navigation ---------- */
+header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    height: var(--header-height);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(250, 250, 250, 0.85); /* fallback */
+    background: color-mix(in srgb, var(--bg-color) 85%, transparent);
+    border-bottom: 1px solid var(--border-color);
+    transition: background var(--dur-base) var(--ease-out);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    color: var(--main-color);
+    text-transform: uppercase;
+    transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.logo:hover {
+    opacity: 0.6;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.nav-link {
+    position: relative;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--main-color);
+    text-transform: uppercase;
+    padding-block: var(--space-1);
+    transition: color var(--dur-fast) var(--ease-out);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    inset: auto 50% 0 50%;
+    height: 1px;
+    background: currentColor;
+    transition: inset var(--dur-base) var(--ease-out);
+}
+
+.nav-link:hover::after {
+    inset: auto 0 0 0;
+}
+
+.icons {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.icons a {
+    position: relative;
+    display: inline-flex;
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.icons a:hover {
+    transform: scale(1.1);
+}
+
+.icons i {
+    font-size: 1.5rem;
+    color: var(--main-color);
+}
+
+#menu-icon {
+    display: none;
+}
+
+/* ---------- Cart / Like badges ---------- */
+#cart-icon,
+#like-icon,
+#like-icon2 {
+    position: relative;
+    font-size: 1.5rem;
+    color: var(--main-color);
+    cursor: pointer;
+}
+
+#cart-icon[data-quantity="0"]::after,
+#like-icon[data-quantity="0"]::after,
+#like-icon2[data-quantity="0"]::after {
+    content: "";
+    display: none;
+}
+
+#cart-icon[data-quantity]::after,
+#like-icon[data-quantity]::after,
+#like-icon2[data-quantity]::after {
+    content: attr(data-quantity);
+    position: absolute;
+    top: -0.4rem;
+    right: -0.5rem;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding-inline: 0.3rem;
+    background: var(--accent-color);
+    color: #fff;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0;
+}
+
+/* ---------- Page heading ---------- */
+.heading {
+    font-family: var(--font-display);
+    font-size: var(--fs-2xl);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: var(--space-5);
+    margin-bottom: var(--space-5);
+}
+
+/* ---------- Product Grid ---------- */
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-5) var(--space-3);
+    padding-block: var(--space-5);
+    padding-inline: var(--container-padding);
+    max-width: var(--container-max);
+    margin-inline: auto;
+}
+
+.products {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+/* Apply fade-in only when JS has marked the document as reveal-ready */
+.js-reveal-ready .products {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+
+.products.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Product image wrapper for hover effects */
+.products > a:first-child {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--bg-elevated);
+}
+
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms var(--ease-out);
+    will-change: transform;
+}
+
+.products:hover .product-img {
+    transform: scale(1.06);
+}
+
+/* Product info (below image) */
+.product-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-block-start: var(--space-1);
+}
+
+.product-title {
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+}
+
+.product-title a {
+    color: var(--text-color);
+    transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.product-title a:hover {
+    opacity: 0.6;
+}
+
+.product-price {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+/* ---------- Scroll-reveal primitive (JS toggles .is-visible) ---------- */
+/* Only hide initially if JS has added the marker class; otherwise show everything */
+.js-reveal-ready .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- Page transition fade ---------- */
+.fade-out {
+    transition: opacity var(--dur-base) var(--ease-out);
+    opacity: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    :root {
+        --header-height: 60px;
+    }
+    .product-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-4) var(--space-2);
+    }
+    .navbar {
+        gap: var(--space-2);
+    }
+    .nav-link {
+        font-size: var(--fs-xs);
+    }
+    .heading {
+        font-size: var(--fs-xl);
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        display: none;  /* 簡易対応。本来はハンバーガーメニュー */
+    }
+}

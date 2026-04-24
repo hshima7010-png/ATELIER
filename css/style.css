@@ -1,0 +1,326 @@
+/* ============================================================
+   style.css - ATELIER homepage (index.html)
+   Aesthetic: Minimal modern, heavy typography, brand showcase
+   ============================================================ */
+
+/* ATELIER is the root brand — use common.css defaults */
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--header-height) var(--container-padding) var(--space-6);
+    overflow: hidden;
+}
+
+.hero__eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: var(--space-4);
+}
+
+.hero__title {
+    font-family: var(--font-display);
+    font-size: var(--fs-hero);
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--text-color);
+}
+
+.hero__tagline {
+    font-family: var(--font-sans);
+    font-size: var(--fs-md);
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 32rem;
+    text-align: center;
+    margin-top: var(--space-4);
+    line-height: 1.6;
+}
+
+/* Scroll indicator */
+.hero__scroll {
+    position: absolute;
+    bottom: var(--space-5);
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.hero__scroll::after {
+    content: "";
+    width: 1px;
+    height: 32px;
+    background: var(--text-color);
+    animation: hero-scroll-line 2s infinite var(--ease-in-out);
+}
+
+@keyframes hero-scroll-line {
+    0%, 100% { transform: scaleY(0.3); opacity: 0.3; }
+    50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* ---------- Brand Showcase Section ---------- */
+.brands {
+    padding-block: var(--section-gap);
+}
+
+.brands__title {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: var(--space-6);
+}
+
+.brand-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border-color);
+    border-block: 1px solid var(--border-color);
+}
+
+.brand-card {
+    position: relative;
+    display: block;
+    padding: var(--space-7) var(--space-4);
+    background: var(--bg-color);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    transition: background var(--dur-base) var(--ease-out);
+}
+
+.brand-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--card-bg);
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.brand-card:hover::before {
+    opacity: 0.25;
+}
+
+.brand-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.brand-card__number {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-4);
+}
+
+.brand-card__name {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-2);
+    transition: transform var(--dur-base) var(--ease-out);
+}
+
+.brand-card:hover .brand-card__name {
+    transform: translateX(8px);
+}
+
+.brand-card__concept {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    max-width: 20rem;
+    line-height: 1.6;
+}
+
+.brand-card__cta {
+    position: absolute;
+    bottom: var(--space-4);
+    left: var(--space-4);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-color);
+}
+
+.brand-card__cta::after {
+    content: "→";
+    transition: transform var(--dur-base) var(--ease-out);
+}
+
+.brand-card:hover .brand-card__cta::after {
+    transform: translateX(6px);
+}
+
+/* Per-brand card accent */
+.brand-card--nova { --card-bg: url("https://picsum.photos/seed/brand-nova/800/1000"); }
+.brand-card--obsidian { --card-bg: url("https://picsum.photos/seed/brand-obsidian/800/1000"); }
+.brand-card--verdant { --card-bg: url("https://picsum.photos/seed/brand-verdant/800/1000"); }
+
+/* ---------- Featured Products Section ---------- */
+.featured {
+    padding-block: var(--section-gap);
+}
+
+.featured__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--border-color);
+    margin-bottom: var(--space-5);
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+}
+
+.featured__number {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+}
+
+.featured__title {
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.featured__meta {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* ---------- Marquee (decorative type strip) ---------- */
+.marquee {
+    overflow: hidden;
+    padding-block: var(--space-4);
+    border-block: 1px solid var(--border-color);
+    background: var(--bg-color);
+}
+
+.marquee__track {
+    display: flex;
+    gap: var(--space-5);
+    animation: marquee 40s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+}
+
+.marquee__item {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--text-color);
+}
+
+.marquee__item:nth-child(even) {
+    -webkit-text-stroke: 1px var(--text-color);
+    color: transparent;
+}
+
+.marquee__separator {
+    color: var(--accent-color);
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1;
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    padding-block: var(--space-6) var(--space-4);
+    border-top: 1px solid var(--border-color);
+    margin-top: var(--space-6);
+}
+
+.site-footer__inner {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    align-items: end;
+}
+
+.site-footer__brand {
+    font-family: var(--font-display);
+    font-size: var(--fs-2xl);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.site-footer__meta {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: right;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .brand-cards {
+        grid-template-columns: 1fr;
+    }
+    .featured__header {
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+    .site-footer__inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .site-footer__meta {
+        text-align: center;
+    }
+}

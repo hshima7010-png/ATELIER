@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Avant-garde art, the aesthetics of black — OBSIDIAN collection at ATELIER">
+    <meta property="og:title" content="OBSIDIAN — ATELIER">
+    <meta property="og:description" content="Avant-garde art, the aesthetics of black — OBSIDIAN collection at ATELIER">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>OBSIDIAN — ATELIER</title>
+    <link rel="stylesheet" href="css/common.css"/>
+    <link rel="stylesheet" href="css/brand.css"/>
+    <link rel="stylesheet" href="css/obsidian.css"/>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'/>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header>
+        <nav class="nav">
+            <a href="index.html" class="logo">Atelier</a>
+            <div class="navbar">
+                <a href="nova.html" class="nav-link">Nova</a>
+                <a href="obsidian.html" class="nav-link">Obsidian</a>
+                <a href="verdant.html" class="nav-link">Verdant</a>
+            </div>
+            <div class="icons">
+                <a href="likes.html" id="like-icon-link" aria-label="お気に入り一覧を見る">
+                    <i class='bx bx-heart' id="like-icon" data-quantity="0"></i>
+                </a>
+                <a href="cart.html" id="cart-icon-link" aria-label="カートを見る">
+                    <i class='bx bx-shopping-bag' id="cart-icon" data-quantity="0"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="main" class="brand-hero">
+        <div class="brand-hero__inner">
+            <p class="brand-hero__eyebrow reveal">Brand 02 / Obsidian</p>
+            <h1 class="brand-hero__title reveal">Obsidian</h1>
+            <p class="brand-hero__tagline reveal">
+                “The aesthetics of black.<br>
+                Garments that exist between art and apparel.”
+            </p>
+        </div>
+    </section>
+
+    <!-- Section divider -->
+    <div class="section-divider reveal">
+        <span class="section-divider__number">Gallery No. 01</span>
+        <span class="section-divider__title">Selected Pieces</span>
+        <span class="section-divider__meta">Collection FW 2024</span>
+    </div>
+
+    <!-- Products -->
+    <section class="products-section">
+        <div class="product-container" id="productlist"></div>
+    </section>
+
+    <!-- Section end -->
+    <footer class="site-footer-brand">
+        <div class="section-divider">
+            <span class="section-divider__number">Fin.</span>
+            <span class="section-divider__title">Obsidian</span>
+            <span class="section-divider__meta">Curated by Atelier</span>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/reveal.js"></script>
+</body>
+</html>

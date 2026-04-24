@@ -1,0 +1,219 @@
+/* ============================================================
+   verdant.css - VERDANT brand page
+   Aesthetic: 70s retro / Eccentric / Psychedelic elegance
+   ============================================================ */
+
+:root {
+    --main-color: #1b2d1b;
+    --text-color: #1b2d1b;
+    --text-muted: #5a6b4e;
+    --text-subtle: #8a9880;
+    --bg-color: #e8e2d0;        /* Cream/vintage paper */
+    --bg-elevated: #f2ecda;
+    --border-color: rgba(27, 45, 27, 0.15);
+    --border-color-strong: rgba(27, 45, 27, 0.4);
+    --accent-color: #d84a1c;    /* Vintage orange */
+    --accent-secondary: #3a5a3a; /* Forest green */
+    --star-color: #d84a1c;
+    --star-glow: rgba(216, 74, 28, 0.4);
+}
+
+/* ---------- Header ---------- */
+header {
+    background: rgba(232, 226, 208, 0.88); /* fallback */
+    background: color-mix(in srgb, var(--bg-color) 88%, transparent);
+    border-bottom: 2px solid var(--text-color);
+}
+
+/* ---------- Typography overrides ---------- */
+body {
+    font-family: var(--font-bodoni);
+    letter-spacing: 0.01em;
+}
+
+.logo {
+    font-family: var(--font-bodoni);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.05em;
+    font-size: var(--fs-lg);
+}
+
+.nav-link {
+    font-family: var(--font-bodoni);
+    font-style: italic;
+    letter-spacing: 0.05em;
+    font-size: var(--fs-sm);
+    text-transform: none;
+}
+
+/* ---------- Hero ---------- */
+.brand-hero {
+    background:
+        radial-gradient(ellipse at top, rgba(216, 74, 28, 0.08) 0%, transparent 60%),
+        var(--bg-color);
+}
+
+/* Wavy divider pattern */
+.brand-hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 24px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 24' preserveAspectRatio='none'%3E%3Cpath d='M0,12 Q150,0 300,12 T600,12 T900,12 T1200,12 V24 H0 Z' fill='%231b2d1b'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.brand-hero__eyebrow {
+    font-family: var(--font-bodoni);
+    font-style: italic;
+    letter-spacing: 0.2em;
+    color: var(--accent-color);
+    font-weight: 400;
+    font-size: var(--fs-sm);
+}
+
+.brand-hero__title {
+    font-family: var(--font-bodoni);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    line-height: 0.9;
+    color: var(--accent-color);
+    -webkit-text-stroke: 2px var(--text-color);
+    paint-order: stroke fill;
+    transform: rotate(-2deg);
+    display: inline-block;
+}
+
+.brand-hero__tagline {
+    font-family: var(--font-bodoni);
+    font-style: italic;
+    font-size: var(--fs-lg);
+    color: var(--accent-secondary);
+    max-width: 32rem;
+    line-height: 1.5;
+}
+
+/* Decorative ornament */
+.brand-hero__inner::before {
+    content: "✻ ✻ ✻";
+    display: block;
+    font-size: var(--fs-lg);
+    color: var(--accent-color);
+    margin-bottom: var(--space-3);
+    letter-spacing: 0.3em;
+}
+
+/* ---------- Section dividers ---------- */
+.section-divider {
+    border-top: 2px solid var(--text-color);
+    border-bottom: 2px solid var(--text-color);
+    padding-block: var(--space-3);
+}
+
+.section-divider__number {
+    font-family: var(--font-bodoni);
+    font-style: italic;
+    color: var(--accent-color);
+    font-size: var(--fs-sm);
+}
+
+.section-divider__title {
+    font-family: var(--font-bodoni);
+    font-style: italic;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: var(--fs-xl);
+}
+
+.section-divider__meta {
+    font-family: var(--font-bodoni);
+    font-style: italic;
+    color: var(--accent-secondary);
+}
+
+/* ---------- Product cards ---------- */
+.products {
+    /* Slight rotation alternation for playful feel */
+    transition: opacity var(--dur-slow) var(--ease-out),
+                transform var(--dur-slow) var(--ease-out);
+}
+
+.products:nth-child(even) {
+    transform: translateY(24px) rotate(0.5deg);
+}
+
+.products:nth-child(even).is-visible {
+    transform: translateY(0) rotate(0.5deg);
+}
+
+.products:nth-child(odd).is-visible {
+    transform: translateY(0) rotate(-0.5deg);
+}
+
+.products > a:first-child {
+    aspect-ratio: 4 / 5;
+    background: var(--bg-elevated);
+    border: 2px solid var(--text-color);
+    box-shadow: 6px 6px 0 var(--text-color);
+    transition: box-shadow var(--dur-base) var(--ease-out),
+                transform var(--dur-base) var(--ease-out);
+}
+
+.products:hover > a:first-child {
+    box-shadow: 10px 10px 0 var(--accent-color);
+    transform: translate(-4px, -4px);
+}
+
+.product-img {
+    filter: sepia(0.15) saturate(0.9);
+}
+
+.products:hover .product-img {
+    filter: sepia(0) saturate(1);
+    transform: scale(1.03);
+}
+
+.product-title {
+    font-family: var(--font-bodoni);
+    font-style: italic;
+    font-weight: 400;
+    font-size: var(--fs-md);
+    color: var(--text-color);
+    line-height: 1.4;
+}
+
+.product-price {
+    font-family: var(--font-bodoni);
+    font-style: italic;
+    font-weight: 700;
+    color: var(--accent-color);
+    font-size: var(--fs-md);
+}
+
+/* ---------- Heading ---------- */
+.heading {
+    font-family: var(--font-bodoni);
+    font-style: italic;
+    font-weight: 700;
+    text-transform: none;
+    color: var(--accent-color);
+    -webkit-text-stroke: 1px var(--text-color);
+    paint-order: stroke fill;
+    transform: rotate(-1deg);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .brand-hero__title {
+        transform: rotate(-1deg);
+    }
+    .products > a:first-child {
+        box-shadow: 4px 4px 0 var(--text-color);
+    }
+}

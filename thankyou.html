@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Order confirmed at ATELIER">
+    <meta property="og:title" content="Thank You — ATELIER">
+    <meta property="og:description" content="Order confirmed at ATELIER">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%97%86%3C/text%3E%3C/svg%3E">
+    <title>Thank You — ATELIER</title>
+    <link rel="stylesheet" href="css/common.css"/>
+    <style>
+        .thankyou {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: var(--header-height) var(--container-padding);
+            gap: var(--space-3);
+        }
+        .thankyou__ornament {
+            font-size: var(--fs-2xl);
+            color: var(--accent-color);
+            letter-spacing: 0.3em;
+            margin-bottom: var(--space-3);
+        }
+        .thankyou__eyebrow {
+            font-family: var(--font-mono);
+            font-size: var(--fs-xs);
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        .thankyou__title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            max-width: 14em;
+        }
+        .thankyou__message {
+            font-family: var(--font-sans);
+            font-size: var(--fs-md);
+            color: var(--text-muted);
+            max-width: 28rem;
+            line-height: 1.6;
+        }
+        .thankyou__home {
+            margin-top: var(--space-4);
+            display: inline-block;
+            padding: var(--space-2) var(--space-4);
+            border: 1px solid var(--text-color);
+            font-family: var(--font-mono);
+            font-size: var(--fs-sm);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-color);
+            transition: background var(--dur-fast) var(--ease-out),
+                        color var(--dur-fast) var(--ease-out);
+        }
+        .thankyou__home:hover {
+            background: var(--text-color);
+            color: var(--bg-color);
+        }
+        .thankyou__redirect-note {
+            font-family: var(--font-mono);
+            font-size: var(--fs-xs);
+            color: var(--text-subtle);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-top: var(--space-3);
+        }
+    </style>
+</head>
+<body>
+    <main class="thankyou">
+        <div class="thankyou__ornament">◆ ◆ ◆</div>
+        <p class="thankyou__eyebrow">Order Confirmed</p>
+        <h1 class="thankyou__title">Thank You</h1>
+        <p class="thankyou__message">
+            ご注文ありがとうございます。<br>
+            ご注文内容の確認メールをお送りしました。<br>
+            商品のお届けまでお待ちください。
+        </p>
+        <a href="index.html" class="thankyou__home">Continue Shopping</a>
+        <p class="thankyou__redirect-note">Auto-redirect in 8 seconds…</p>
+    </main>
+
+    <script>
+        setTimeout(function() {
+            window.location.href = 'index.html';
+        }, 8000);
+    </script>
+</body>
+</html>
